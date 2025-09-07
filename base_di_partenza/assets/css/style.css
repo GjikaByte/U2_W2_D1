@@ -122,7 +122,6 @@ header{
 
   position:relative;
   display:flex;
-  flex-wrap:wrap;
   align-items:center;
   justify-content: center;
 
@@ -146,7 +145,7 @@ header button{
 header h1{
   font-family:"Spectral", serif;
   font-weight:400;
-  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-size: clamp(2.3rem, 6.6vw, 7.5rem);
   line-height:.95;
   letter-spacing:-.02em;
   color:#191919;
@@ -156,6 +155,7 @@ header h1{
 /* Subhead */
 header h2{
   font: 400 1.125rem/1.5 "Roboto", sans-serif;
+  font-size: clamp(0.3rem, 1.5vw, 3.5rem);
   color:#1a1a1acc;
   max-width:42ch;
 }
@@ -176,12 +176,12 @@ header .search button:hover{ filter:brightness(1.05); }
 
 /* RIGHT COLUMN — artwork (last div) */
 header > div:last-child{
-  flex:1 1 480px;            /* fills the remaining space */
-  min-width:420px;
-  max-width:720px;
-  margin-left:auto;
-  align-self:stretch;
-  overflow:hidden;
+    flex:1 1 480px;            /* fills the remaining space */
+    min-width:420px;
+    max-width:720px;
+    margin-left:auto;
+    align-self:stretch;
+    overflow:hidden;
 }
 header > div:last-child svg{
   width:100%;
@@ -546,6 +546,10 @@ nav.scrolled ul button {
     padding: 36px 16px 44px 16px;
     column-gap: 20px;
   }
+
+  header > div > svg{
+ display: none;  /* hide the artwork on mobile (optional) */
+  }
   header h1{
     font-size: clamp(2.4rem, 9vw, 3.2rem);
     line-height: 1.02;
@@ -558,6 +562,35 @@ nav.scrolled ul button {
   header .search{ margin-top: 22px; }
   /* hide the artwork on very small screens (optional) */
   header > div:last-child{ display:none; }
+
+nav { display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+nav ul { translate: 0; gap: 12px; }
+nav div { translate: 6px; }
+.brand { gap: 17px; }
+nav ul :first-child { display: none; }
+nav ul :nth-of-type(2) { display: none; }
+nav ul :nth-of-type(3) { display: none; }
+
+header {
+    padding: 30px 0 ;
+}
+
+header div h1 {
+    font-size: clamp(2.7rem, 9vw, 3.2rem);
+    line-height: 1.02;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+header div h2 {
+    font-size: clamp(1.3rem, 4vw, 1.125rem);
+    line-height: 1.02;
+    margin-bottom: 12px;
+}
 
   /* Trending list */
   .trending{
